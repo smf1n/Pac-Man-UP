@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1d22"/>
+      <stop offset="100%" stop-color="#0a0c10"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0%" stop-color="#FFD84A" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#FFB800" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FFB800" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE45C"/>
+      <stop offset="100%" stop-color="#FFB800"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.35)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.05)"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="360" fill="url(#glow)"/>
+  <rect x="132" y="132" width="760" height="760" rx="180" fill="url(#glass)" stroke="rgba(255,255,255,0.12)" stroke-width="4"/>
+
+  <path d="M 512 512 L 770 512 A 258 258 0 1 0 512 770 Z" fill="url(#pac)"/>
+  <circle cx="566" cy="440" r="26" fill="#1a1d22"/>
+  <circle cx="558" cy="432" r="9" fill="rgba(255,255,255,0.85)"/>
+
+  <g transform="translate(640, 640)">
+    <path d="M 0 90 L 0 0 L 54 54 L 108 0 L 108 90"
+          fill="none" stroke="#FFD84A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="512" y="830" text-anchor="middle"
+        font-family="-apple-system, Segoe UI, Roboto, sans-serif"
+        font-size="120" font-weight="800" letter-spacing="6"
+        fill="#FFD84A" opacity="0.95">1024</text>
+</svg>
