@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>Pac-Man: UP</title>
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+
+<div id="app" class="pm-root">
+
+  <!-- ============================================================
+       CANVAS
+       ============================================================ -->
+  <canvas id="gameCanvas" class="pm-canvas"></canvas>
+
+  <!-- ============================================================
+       HUD
+       ============================================================ -->
+  <div class="pm-hud" id="hud">
+
+    <div class="pm-hud-left">
+      <div class="pm-hud-item">
+        <span class="pm-hud-label">Счёт</span>
+        <span class="pm-hud-value" id="hudScore">0</span>
+      </div>
+      <div class="pm-hud-item">
+        <span class="pm-hud-label">Рекорд</span>
+        <span class="pm-hud-value pm-hud-record" id="hudRecord">0</span>
+      </div>
+    </div>
+
+    <div class="pm-hud-center">
+      <div class="pm-combo" id="hudCombo">
+        <span class="pm-combo-x">×</span>
+        <span class="pm-combo-val">1</span>
+      </div>
+    </div>
+
+    <div class="pm-hud-right">
+      <div class="pm-hud-item pm-hud-degree">
+        <span class="pm-hud-label">Степень</span>
+        <span class="pm-hud-value" id="hudDegree">2</span>
+      </div>
+      <button class="pm-pause-btn" id="pauseBtn" aria-label="Пауза">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1"/>
+          <rect x="14" y="4" width="4" height="16" rx="1"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Прогресс до следующей степени -->
+  <div class="pm-progress" id="progressWrap">
+    <div class="pm-progress-bar">
+      <div class="pm-progress-fill" id="progressFill"></div>
+    </div>
+    <div class="pm-progress-label" id="progressLabel">до 4</div>
+  </div>
+
+  <!-- ============================================================
+       POWERUP INDICATOR
+       ============================================================ -->
+  <div class="pm-powerup-indicator" id="powerupIndicator">
+    <div class="pm-powerup-icon" id="powerupIcon"></div>
+    <div class="pm-powerup-name" id="powerupName"></div>
+  </div>
+
+  <!-- ============================================================
+       WALL WARNING (стена-глюк близко)
+       ============================================================ -->
+  <div class="pm-wall-warning" id="wallWarning">
+    <span>Стена близко</span>
+  </div>
+
+  <!-- ============================================================
+       МЕНЮ
+       ============================================================ -->
+  <div class="pm-menu" id="mainMenu">
+
+    <div class="pm-menu-logo">
+      <div class="pm-logo-pac">
+        <svg viewBox="0 0 200 200" width="120" height="120">
+          <defs>
+            <linearGradient id="logoPac" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE45C"/>
+              <stop offset="100%" stop-color="#FFB800"/>
+            </linearGradient>
+          </defs>
+          <path d="M 100 100 L 175 100 A 75 75 0 1 0 100 175 Z" fill="url(#logoPac)"/>
+          <circle cx="120" cy="80" r="10" fill="#0a0c10"/>
+        </svg>
+      </div>
+      <h1 class="pm-logo-title">Pac-Man: <span>UP</span></h1>
+      <div class="pm-logo-sub">1024</div>
+    </div>
+
+    <div class="pm-menu-record">
+      <span class="pm-record-label">Рекорд</span>
+      <span class="pm-record-value" id="menuRecord">0</span>
+    </div>
+
+    <button class="pm-btn pm-btn-primary" id="playBtn">Играть</button>
+
+    <div class="pm-menu-modes">
+      <button class="pm-mode-card" data-mode="classic">
+        <span class="pm-mode-name">Классика</span>
+        <span class="pm-mode-desc">Бесконечный лабиринт</span>
+      </button>
+      <button class="pm-mode-card" data-mode="speedrun">
+        <span class="pm-mode-name">Спидран</span>
+        <span class="pm-mode-desc">1024 очка на время</span>
+      </button>
+      <button class="pm-mode-card" data-mode="survival">
+        <span class="pm-mode-name">Выживание</span>
+        <span class="pm-mode-desc">Без пауэрапов</span>
+      </button>
+      <button class="pm-mode-card" data-mode="mirror">
+        <span class="pm-mode-name">Зеркало</span>
+        <span class="pm-mode-desc">Инвертированное управление</span>
+      </button>
+    </div>
+
+    <div class="pm-menu-footer">
+      <button class="pm-link" id="customizeBtn">Кастомизация</button>
+      <button class="pm-link" id="dailyBtn">Ежедневный вызов</button>
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       КАСТОМИЗАЦИЯ
+       ============================================================ -->
+  <div class="pm-panel" id="customizePanel">
+    <div class="pm-panel-header">
+      <span class="pm-panel-title">Кастомизация</span>
+      <button class="pm-panel-close" id="customizeClose">✕</button>
+    </div>
+
+    <div class="pm-panel-section">
+      <div class="pm-panel-label">Скин Pac-Man</div>
+      <div class="pm-skin-grid" id="skinGrid">
+        <button class="pm-skin" data-skin="classic">
+          <div class="pm-skin-preview pm-skin-classic"></div>
+          <span>Классика</span>
+        </button>
+        <button class="pm-skin" data-skin="neon">
+          <div class="pm-skin-preview pm-skin-neon"></div>
+          <span>Неон</span>
+        </button>
+        <button class="pm-skin" data-skin="pixel">
+          <div class="pm-skin-preview pm-skin-pixel"></div>
+          <span>Пиксель</span>
+        </button>
+        <button class="pm-skin" data-skin="metal">
+          <div class="pm-skin-preview pm-skin-metal"></div>
+          <span>Металл</span>
+        </button>
+        <button class="pm-skin" data-skin="glass">
+          <div class="pm-skin-preview pm-skin-glass"></div>
+          <span>Стекло</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pm-panel-section">
+      <div class="pm-panel-label">Скин лабиринта</div>
+      <div class="pm-skin-grid" id="mazeSkinGrid">
+        <button class="pm-skin" data-maze="dark">
+          <div class="pm-skin-preview pm-maze-dark"></div>
+          <span>Тёмный</span>
+        </button>
+        <button class="pm-skin" data-maze="neon">
+          <div class="pm-skin-preview pm-maze-neon"></div>
+          <span>Неон</span>
+        </button>
+        <button class="pm-skin" data-maze="retro">
+          <div class="pm-skin-preview pm-maze-retro"></div>
+          <span>Ретро</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ПАУЗА
+       ============================================================ -->
+  <div class="pm-panel pm-pause-panel" id="pausePanel">
+    <div class="pm-panel-header">
+      <span class="pm-panel-title">Пауза</span>
+    </div>
+    <div class="pm-pause-buttons">
+      <button class="pm-btn pm-btn-primary" id="resumeBtn">Продолжить</button>
+      <button class="pm-btn pm-btn-secondary" id="restartBtn">Заново</button>
+      <button class="pm-btn pm-btn-secondary" id="exitBtn">Выйти в меню</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       GAME OVER
+       ============================================================ -->
+  <div class="pm-panel pm-gameover-panel" id="gameOverPanel">
+    <div class="pm-gameover-title" id="gameOverTitle">Игра окончена</div>
+    <div class="pm-gameover-stats">
+      <div class="pm-gameover-row">
+        <span>Счёт</span>
+        <span id="gameOverScore">0</span>
+      </div>
+      <div class="pm-gameover-row pm-gameover-record">
+        <span>Рекорд</span>
+        <span id="gameOverRecord">0</span>
+      </div>
+      <div class="pm-gameover-row pm-gameover-new" id="newRecordRow">
+        <span>🎉 Новый рекорд!</span>
+      </div>
+    </div>
+    <div class="pm-pause-buttons">
+      <button class="pm-btn pm-btn-primary" id="againBtn">Ещё раз</button>
+      <button class="pm-btn pm-btn-secondary" id="menuBtn">В меню</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TOAST
+       ============================================================ -->
+  <div class="pm-toast" id="toast"></div>
+
+  <!-- ============================================================
+       ТЕСТОВАЯ КНОПКА POWERUP (для отладки)
+       ============================================================ -->
+  <div class="pm-debug" id="debugBar">
+    <button class="pm-debug-btn" data-powerup="laser">Лазер</button>
+    <button class="pm-debug-btn" data-powerup="tornado">Торнадо</button>
+    <button class="pm-debug-btn" data-powerup="gravity">Гравитация</button>
+    <button class="pm-debug-btn" data-powerup="shield">Щит</button>
+    <button class="pm-debug-btn" data-powerup="double">×2</button>
+  </div>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
