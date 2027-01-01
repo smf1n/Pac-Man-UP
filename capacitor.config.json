@@ -1,0 +1,12 @@
+{
+  "appId": "com.pacman.up",
+  "appName": "Pac-Man: UP",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#000000"
+  }
+}
